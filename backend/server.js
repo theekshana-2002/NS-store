@@ -22,12 +22,21 @@ app.use(express.urlencoded({ extended: true }));
 // CORS: allow production frontend + any local dev port
 // Set CORS_ORIGINS in .env for custom domains (comma-separated)
 const envOrigins = (process.env.CORS_ORIGINS || '').split(',').map(o => o.trim()).filter(Boolean);
+const frontendUrl = process.env.FRONTEND_URL || '';
 const allowedOrigins = [
   'https://mobilehubtech.netlify.app',
   'https://www.mobilehubtech.netlify.app',
   'http://localhost:3000',
+  'https://sr-mobilee.netlify.app',
+  'https://www.sr-mobilee.netlify.app',
   ...envOrigins,
 ];
+if (frontendUrl) {
+  const normalized = frontendUrl.replace(/\/$/, '');
+  if (!allowedOrigins.includes(normalized)) {
+    allowedOrigins.push(normalized);
+  }
+}
 app.use(cors({
   origin: function (origin, callback) {
     // In local/dev, allow all origins to prevent port mismatch blocks.
@@ -83,6 +92,7 @@ app.use('/api/predictions', require('./routes/predictionRoutes'));
 app.use('/api/overtime', require('./routes/overtimeRoutes'));
 app.use('/api/upload', require('./routes/uploadRoutes'));
 app.use('/api/reloads', require('./routes/reloadRoutes'));
+app.use('/api/currency', require('./routes/currencyRoutes'));
 
 app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 

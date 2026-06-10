@@ -12,7 +12,8 @@ const useNotificationStore = create((set, get) => ({
       if (!userInfo) return;
       const { token } = JSON.parse(userInfo);
       
-      const res = await fetch(`${import.meta.env.VITE_API_URL}/api/notifications`, {
+      const baseUrl = import.meta.env.VITE_API_URL || '';
+      const res = await fetch(`${baseUrl}/api/notifications`, {
         headers: { Authorization: `Bearer ${token}` },
       });
       const data = await res.json();
@@ -30,7 +31,8 @@ const useNotificationStore = create((set, get) => ({
       if (!userInfo) return;
       const { token } = JSON.parse(userInfo);
 
-      const res = await fetch(`${import.meta.env.VITE_API_URL}/api/notifications/unread-count`, {
+      const baseUrl = import.meta.env.VITE_API_URL || '';
+      const res = await fetch(`${baseUrl}/api/notifications/unread-count`, {
         headers: { Authorization: `Bearer ${token}` },
       });
       const data = await res.json();
@@ -46,7 +48,8 @@ const useNotificationStore = create((set, get) => ({
       if (!userInfo) return;
       const { token } = JSON.parse(userInfo);
 
-      await fetch(`${import.meta.env.VITE_API_URL}/api/notifications/${id}/read`, {
+      const baseUrl = import.meta.env.VITE_API_URL || '';
+      await fetch(`${baseUrl}/api/notifications/${id}/read`, {
         method: 'PUT',
         headers: { Authorization: `Bearer ${token}` },
       });
@@ -68,7 +71,8 @@ const useNotificationStore = create((set, get) => ({
       if (!userInfo) return;
       const { token } = JSON.parse(userInfo);
 
-      await fetch(`${import.meta.env.VITE_API_URL}/api/notifications/read-all`, {
+      const baseUrl = import.meta.env.VITE_API_URL || '';
+      await fetch(`${baseUrl}/api/notifications/read-all`, {
         method: 'PUT',
         headers: { Authorization: `Bearer ${token}` },
       });
